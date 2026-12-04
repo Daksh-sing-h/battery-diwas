@@ -313,11 +313,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Uploaded Video -->
             <figure class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-4">
-              <div class="overflow-hidden rounded-sm bg-inverse-surface aspect-[4/3] flex items-center justify-center">
-                <video controls playsinline preload="metadata" class="w-full h-full object-cover">
+              <div class="overflow-hidden rounded-sm bg-inverse-surface aspect-[4/3] relative">
+                <div id="video-fallback" class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-inverse-on-surface">
+                  <svg aria-hidden="true" viewBox="0 0 48 48" class="h-12 w-12 text-inverse-primary" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="27" height="26" rx="4"/><path d="m32 19 11-6v22l-11-6M16 20l9 4-9 4z"/></svg>
+                  <p class="font-headline text-headline-md text-inverse-on-surface">The birthday video isn’t in this export.</p>
+                  <p class="font-body text-body-md text-inverse-on-surface">Add the clip as <code class="font-mono text-inverse-primary">assets/birthday-video.mp4</code> and it will play here.</p>
+                </div>
+                <video id="birthday-video" controls playsinline preload="metadata" poster="assets/memory-03.jpeg" class="w-full h-full object-cover" hidden>
                   <source src="assets/birthday-video.mp4" type="video/mp4">
                 </video>
-                <p class="mt-2 font-mono text-label-sm text-on-surface-variant">Add the birthday clip as <code>assets/birthday-video.mp4</code> before deploying.</p>
               </div>
               <figcaption class="flex items-center justify-between gap-2">
                 <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Exhibit D — Unfiltered chaos on tape</span>
@@ -884,6 +888,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
       }
+    })();
+
+    // 7. Keep the gallery graceful until the birthday clip is added.
+    (function () {
+      var video = document.getElementById('birthday-video');
+      var fallback = document.getElementById('video-fallback');
+      if (!video || !fallback) return;
+
+      function revealVideo() {
+        video.removeAttribute('hidden');
+        fallback.setAttribute('hidden', '');
+      }
+
+      video.addEventListener('loadedmetadata', revealVideo, { once: true });
+      video.addEventListener('error', function () {
+        video.setAttribute('hidden', '');
+        fallback.removeAttribute('hidden');
+      });
+
+      if (video.readyState >= 1) revealVideo();
     })();
   </script>
 
