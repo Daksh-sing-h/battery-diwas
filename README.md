@@ -9,8 +9,8 @@ This is a static site and can be deployed directly to Netlify.
 
 The project also includes `netlify.toml` for standard Netlify deployments. Set the publish directory to `.` and leave the build command empty.
 
-## Add the birthday video
+## Birthday video
 
-The canvas ZIP did not include the referenced video file. Before deploying, place the video at `assets/birthday-video.mp4`. The gallery is already set to load that path.
+The WhatsApp birthday clip is included at `assets/birthday-video.mp4` and loads in the gallery. Keep that asset with the site when deploying.
 
 The uploaded photos and reaction images are bundled in `assets/`, so they do not depend on the original canvas export or external image URLs.
